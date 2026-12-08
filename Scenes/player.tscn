@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ctj3mox28mygq"]
+
+[ext_resource type="Script" uid="uid://bvwhnoavlmb6g" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="AudioStream" uid="uid://d4h8vrq7ua5d4" path="res://Sons/Jump.wav" id="3_6t5aa"]
+[ext_resource type="AudioStream" uid="uid://vveoecskyt3" path="res://Sons/rock-steps.wav" id="3_vgqql"]
+[ext_resource type="AudioStream" uid="uid://c5m5ub3bha66w" path="res://Sons/Land.wav" id="4_vgqql"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6cnit"]
+radius = 0.4
+height = 1.6
+
+[node name="Player" type="CharacterBody3D" unique_id=783341799]
+script = ExtResource("1_v0iea")
+footstep_sounds = Array[AudioStream]([ExtResource("3_vgqql")])
+jump_start = 0.3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1672381640]
+shape = SubResource("CapsuleShape3D_6cnit")
+
+[node name="Head" type="Node3D" parent="." unique_id=656910121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1739971521]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Head/Camera3D" unique_id=1216517986]
+light_color = Color(0.7680963, 0.7281456, 0.010728922, 1)
+light_energy = 0.6
+shadow_enabled = true
+omni_range = 7.0
+omni_attenuation = 1.5
+
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1605775206]
+stream = ExtResource("3_6t5aa")
+
+[node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=1160117424]
+stream = ExtResource("3_vgqql")
+
+[node name="LandPlayer" type="AudioStreamPlayer" parent="." unique_id=2080858661]
+stream = ExtResource("4_vgqql")

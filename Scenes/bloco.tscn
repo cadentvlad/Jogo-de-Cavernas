@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bnjx1lyyat2pn"]
+
+[ext_resource type="Texture2D" uid="uid://6jpjyyxmvqof" path="res://Textures/rock_face_03_diff_1k.jpg" id="1_lyndf"]
+[ext_resource type="Texture2D" uid="uid://bt67rvutleo75" path="res://Textures/rock_face_03_nor_gl_1k.png" id="2_gwqqb"]
+[ext_resource type="Texture2D" uid="uid://bqksownaoulvr" path="res://Textures/rock_face_03_rough_1k.png" id="3_5iyxf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ekexj"]
+albedo_texture = ExtResource("1_lyndf")
+roughness_texture = ExtResource("3_5iyxf")
+normal_enabled = true
+normal_texture = ExtResource("2_gwqqb")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_6cnit"]
+material = SubResource("StandardMaterial3D_ekexj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gdt4w"]
+
+[node name="Node3D" type="Node3D" unique_id=1092500146]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1274168776]
+mesh = SubResource("BoxMesh_6cnit")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=352032237]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=890871795]
+shape = SubResource("BoxShape3D_gdt4w")

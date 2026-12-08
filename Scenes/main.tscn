@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://706ya5b6si4b"]
+
+[ext_resource type="Script" uid="uid://bflfsahvhkwir" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="MeshLibrary" uid="uid://bajmy5wxho7ne" path="res://blocos.meshlib" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://ctj3mox28mygq" path="res://Scenes/player.tscn" id="3_jjvhh"]
+
+[sub_resource type="Environment" id="Environment_6cnit"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_energy = 0.0
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.1
+
+[node name="Main" type="Node3D" unique_id=711428944]
+script = ExtResource("1_jjgbg")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=291505809]
+mesh_library = ExtResource("3_8gbba")
+cell_size = Vector3(1, 1, 1)
+
+[node name="Player" parent="." unique_id=783341799 instance=ExtResource("3_jjvhh")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=474782973]
+environment = SubResource("Environment_6cnit")
